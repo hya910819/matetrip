@@ -866,6 +866,86 @@ table.rep .kw{font-size:9.5px;color:var(--ink-3)}
   .sheet-head{border-bottom-width:1.6px}
 }
 
+/* ==========================================================================
+   보고서 서브탭 · 블로그 상위노출 일일보고 (2026-11-29)
+   ========================================================================== */
+.rep-tabs{display:inline-flex;gap:4px;padding:4px;background:var(--surface-2);border-radius:12px;margin-bottom:12px}
+.rep-tab{height:34px;padding:0 16px;border-radius:9px;font-size:12.5px;font-weight:800;color:var(--ink-3);
+  letter-spacing:-.01em;transition:.15s}
+.rep-tab:hover{color:var(--ink)}
+.rep-tab.on{background:#fff;color:var(--ink);box-shadow:var(--sh-1)}
+.rep-tab.on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--coral);margin-right:7px;vertical-align:1px}
+
+.bd-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+.bd-kpis .sh-kpi b{font-size:18px}
+.bd-table td{vertical-align:top}
+.bd-table td.bd-store{font-weight:800;white-space:nowrap;color:var(--ink-2)}
+.bd-table td.num{white-space:nowrap;text-align:right}
+.bd-hit{display:inline-block;padding:2px 7px;border-radius:6px;background:var(--mint-50);color:var(--mint-2);
+  font-size:10.5px;font-weight:900;border:1px solid #bff0e0;white-space:nowrap}
+.bd-muted{color:var(--muted);font-size:10.5px;font-weight:700}
+.bd-sub{display:block;font-size:9.5px;font-weight:700;color:var(--muted);margin-top:2px}
+.bd-rank{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:22px;padding:0 8px;
+  border-radius:6px;font-size:10.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bd-rank.top{background:var(--coral-50);color:var(--coral-2);border:1px solid var(--coral-100)}
+.bd-rank.mid{background:var(--blue-50);color:var(--blue);border:1px solid #dbe5ff}
+.bd-rank.low{background:#F3F0FF;color:var(--violet);border:1px solid #e3dbff}
+.bd-rank.out{background:var(--surface-2);color:var(--muted);border:1px solid var(--line);font-weight:800}
+.bd-table td.num small{font-size:9.5px;font-weight:800;color:var(--muted);margin-left:2px}
+.bd-delta{font-size:10.5px;font-weight:900;font-variant-numeric:tabular-nums}
+.bd-delta.up{color:var(--mint-2)}
+.bd-delta.down{color:var(--red)}
+.bd-delta.none{color:var(--muted)}
+.bd-table td.bd-post{max-width:250px}
+.bd-table td.bd-post a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;
+  font-size:10.5px;font-weight:700;color:var(--ink-2);line-height:1.5;text-decoration:none}
+.bd-table td.bd-post a:hover{color:var(--coral);text-decoration:underline}
+.bd-notes{display:grid;gap:5px}
+.bd-notes li{display:flex;gap:6px;font-size:10.5px;line-height:1.72;color:var(--ink-2)}
+.bd-notes li b{color:var(--coral);font-weight:900}
+
+@media (max-width:900px){
+  .bd-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rep-tabs{width:100%}
+  .rep-tab{flex:1;padding:0 10px;font-size:11.5px}
+}
+@media print{
+  .rep-tabs{display:none!important}
+  .bd-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .bd-table{font-size:8pt}
+}
+
+/* 모바일: 일일보고 표는 찌그러지지 않고 내부 가로 스크롤 */
+@media (max-width:900px){
+  table.rep.bd-table{min-width:700px}
+  .bd-table th,.bd-table td{white-space:nowrap}
+  .bd-table td.bd-post,.bd-table td.bd-post a{white-space:normal}
+  .bd-kpis .sh-kpi b{font-size:16px}
+}
+@media print{
+  table.rep.bd-table{min-width:0}
+  .bd-table th,.bd-table td{white-space:normal}
+}
+
+/* 모바일: 일일보고 표를 카드형으로 (잘림 없이 한눈에) */
+@media (max-width:700px){
+  .bd-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  table.rep.bd-table{min-width:0;display:block;border:0}
+  .bd-table thead{display:none}
+  .bd-table tbody{display:block}
+  .bd-table tr{display:block;border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:9px;background:#fcfdff}
+  .bd-table td,.bd-table td.num{display:flex;gap:8px;align-items:flex-start;text-align:left;white-space:normal;
+    border:0;padding:2px 0;font-size:11.5px;line-height:1.5;max-width:none}
+  .bd-table td[data-l]::before{content:attr(data-l);flex:0 0 52px;font-size:9.5px;font-weight:900;color:var(--muted);padding-top:2px}
+  .bd-table td.bd-store{display:block;font-size:10px;font-weight:900;color:var(--muted);letter-spacing:.02em;padding-bottom:3px}
+  .bd-table td.bd-store::before{content:none}
+  .bd-table td[data-l="키워드"]{display:block;padding-bottom:5px}
+  .bd-table td[data-l="키워드"]::before{content:none}
+  .bd-table td[data-l="키워드"] b{font-size:13px;letter-spacing:-.02em}
+  .bd-table td.bd-post{padding-top:5px;max-width:none}
+  .bd-table td.bd-post a{font-size:11px}
+}
+
 </style>
 <script>
 /* ============================================================================
@@ -4453,6 +4533,14 @@ var ViewReport = {
     (rv.ranks || []).forEach(function (x) { if (x.rank != null && (best == null || x.rank < best.rank)) best = x; });
     return best;
   },
+  tabs: function (active) {
+    if (App.reportShared && !Store.isAdmin()) return '';
+    return '<div class="rep-tabs" role="tablist" aria-label="보고서 종류">' +
+      '<button class="rep-tab' + (active === 'monthly' ? ' on' : '') + '" type="button" role="tab" aria-selected="' + (active === 'monthly') + '" data-act="reportTab" data-tab="monthly">월간 성과보고서</button>' +
+      '<button class="rep-tab' + (active === 'blog' ? ' on' : '') + '" type="button" role="tab" aria-selected="' + (active === 'blog') + '" data-act="reportTab" data-tab="blog">블로그 상위노출 일일보고</button>' +
+      '</div>';
+  },
+
   build: function (campaignId) {
     var c = Store.campaign(campaignId) || CAMPAIGNS[0];
     var b = Store.brand(c.brand);
@@ -4729,6 +4817,9 @@ var ViewReport = {
 
   render: function () {
     var cid = App.reportCampaign || 'CMP-001';
+    if ((App.reportTab || 'monthly') === 'blog' && typeof ViewBlogDaily !== 'undefined') {
+      return ViewBlogDaily.render();
+    }
     var rep = ViewReport.build(cid);
     App.reportData = rep;
     if (!Store.isAdmin() && !App.reportShared) {
@@ -4747,10 +4838,288 @@ var ViewReport = {
         '<p class="lede">' + (App.reportShared && !Store.isAdmin()
           ? U.esc(rep.store) + ' · ' + U.esc(rep.period) + ' 성과 보고서입니다. 인쇄하거나 PDF로 저장할 수 있습니다.'
           : '캠페인을 고르면 참여 체험단·포스팅 성과·키워드 노출·인사이트를 A4 한 장 구성으로 자동 생성합니다. 내부 수정요청·검수 실패 내역은 보고서에 넣지 않습니다.') + '</p></div>' +
-      '<section class="sec" style="padding-top:16px">' + (Store.isAdmin() ? ViewReport.toolbar(rep) : ViewReport.sharedBar(rep)) +
+      '<section class="sec" style="padding-top:16px">' + ViewReport.tabs('monthly') + (Store.isAdmin() ? ViewReport.toolbar(rep) : ViewReport.sharedBar(rep)) +
         (Store.state.reports.length ? '<p class="tiny" style="margin:-6px 0 12px">저장된 스냅샷 ' + Store.state.reports.length + '건 · 최근 ' +
           U.fmtFull(Store.state.reports[0].at) + ' ' + U.esc(Store.state.reports[0].store) + '</p>' : '') +
         ViewReport.sheet(rep) +
+      '</section></div>';
+  }
+};
+
+</script>
+<script>
+/* ============================================================================
+   MATETRIP — 블로그 상위노출 일일보고 (2026-11-29 실측)
+   ----------------------------------------------------------------------------
+   · 업체 선택 · 기준일 선택 · 키워드별 통합검색 상단/본문/블로그탭(30위 내) 순위
+     · 대표 노출글 링크 · A4 인쇄/PDF 저장
+   · 값은 네이버 모바일 검색 실측(광고·추천 캐러셀 제외)이며,
+     같은 데이터가 그로스코리아 순위 대시보드(/rank/ 블로그 상위노출 탭)에도 들어 있습니다.
+   ========================================================================= */
+'use strict';
+
+var BLOG_DAILY = {
+  measuredAt: '2026-11-29',
+  method: '네이버 모바일 통합검색·블로그탭 실측(관련도순)',
+  clients: [
+    { slug: 'rova', name: '로바 더현대서울점', store: '로바 더현대서울점', area: '서울 영등포구 여의도동 · 더현대서울 6층' },
+    { slug: 'jsgarden', name: 'js가든 송도점', store: 'js가든 송도점', area: '인천 연수구 송도동 · 현대프리미엄아울렛 3층' },
+    { slug: 'wagzag', name: '와그자그 교동점', store: '와그자그 교동점', area: '대구 중구 교동 · 경상감영길 181 2층' }
+  ],
+  keywords: [
+    { id: 'bk-rova-1', client: 'rova', keyword: '더현대서울 맛집', target: 10, records: {
+      '2026-11-26': { top: '인기글 5번째 카드', body: 5, tier: 15, tierCount: 1,
+        title: '여의도 더현대서울 맛집 6층 식당가 일식당, 고급지고 깔끔한 로바',
+        url: 'https://m.blog.naver.com/deamsgod/224479353827',
+        note: '상단 카드·블로그탭 15위는 같은 글(지슈크림빵). 본문 5위는 먹쟁이윤PD 글.' },
+      '2026-11-29': { top: '인기글 5번째 카드', body: 6, tier: null, tierCount: 0,
+        title: '여의도 더현대서울 맛집 6층 식당가 일식당, 고급지고 깔끔한 로바',
+        url: 'https://m.blog.naver.com/deamsgod/224479353827',
+        note: '상단 인기글 5번째(지슈크림빵). 본문 블로그 6번째는 먹쟁이윤PD 글. 블로그탭 30위 안에는 로바 글이 없습니다.' }
+    } },
+    { id: 'bk-rova-2', client: 'rova', keyword: '더현대서울 식당가', target: 10, records: {
+      '2026-11-26': { top: null, body: 2, tier: 4, tierCount: 3,
+        title: '여의도 더현대서울 맛집 6층 식당가 일식당, 고급지고 깔끔한 로바',
+        url: 'https://m.blog.naver.com/deamsgod/224479353827',
+        note: '블로그탭 30위 내 3건(4·26위 지슈크림빵·젼로그, 1위 층별 정리 글 로바 언급).' },
+      '2026-11-29': { top: null, topNote: '플레이스 4번째 카드', body: 2, tier: 2, tierCount: 1,
+        title: '여의도 더현대서울 맛집 6층 식당가 일식당, 고급지고 깔끔한 로바',
+        url: 'https://m.blog.naver.com/deamsgod/224479353827',
+        note: '본문 블로그 2번째(지슈크림빵)·블로그탭 2위. Little by Day 4위 요약문에 로바 브레이크타임 언급.' }
+    } },
+    { id: 'bk-js-1', client: 'jsgarden', keyword: '인천 송도 맛집', target: 10, records: {
+      '2026-11-26': { top: null, body: null, tier: 3, tierCount: 1,
+        title: "인천 송도 맛집 '텍사스로드하우스' 송도 현대프리미엄아울렛 3층 식당가 주말런치 본인립아이세트",
+        url: 'https://m.blog.naver.com/nyoni_nyani/224479133785',
+        note: "단독 리뷰 아님 — 아울렛 식당가 입점 브랜드 목록에 'JS가든' 언급된 1건." },
+      '2026-11-29': { top: null, body: null, tier: 23, tierCount: 1,
+        title: "인천 송도 맛집 '텍사스로드하우스' 송도 현대프리미엄아울렛 3층 식당가 주말런치 본인립아이세트",
+        url: 'https://m.blog.naver.com/nyoni_nyani/224479133785',
+        note: "본문 언급 1건(아울렛 3층 식당가 목록에 'JS가든'). 통합검색 상단·본문 노출 없음." }
+    } },
+    { id: 'bk-js-2', client: 'jsgarden', keyword: '송현아 맛집', target: 10, records: {
+      '2026-11-26': { top: null, body: null, tier: 22, tierCount: 2,
+        title: '연말 모임, 데이트하기 좋은 인천 송도 중식당 js가든',
+        url: 'https://m.blog.naver.com/deamsgod/224492063836',
+        note: '블로그탭 30위 내 2건(22·27위). 통합검색 본문 노출 없음.' },
+      '2026-11-29': { top: null, body: 5, tier: 27, tierCount: 1,
+        title: '송현아 맛집 연말 모임, 데이트하기 좋은 인천 송도 중식당 js가든',
+        url: 'https://m.blog.naver.com/deamsgod/224492063836',
+        note: '통합검색 본문 블로그 5번째(지슈크림빵 js가든 리뷰)·블로그탭 27위(1건).' }
+    } },
+    { id: 'bk-wg-1', client: 'wagzag', keyword: '대구 교동 술집', target: 20, records: {
+      '2026-11-29': { top: null, topNote: '플레이스 29위', body: 5, tier: 28, tierCount: 1,
+        title: '대구 교동 술집 분위기 좋은 2층 와그자그 단체모임할 곳 와그자그 플래터 마제덮밥',
+        url: 'https://m.blog.naver.com/dmswn2205/224483393684',
+        note: '본문 블로그 5번째(지슈크림빵)·블로그탭 28위(ringju_zip). AI 안주추천 블록에는 없음.' }
+    } },
+    { id: 'bk-wg-2', client: 'wagzag', keyword: '동성로 술집', target: 20, records: {
+      '2026-11-29': { top: null, body: null, tier: 27, tierCount: 1,
+        title: '[대구 동성로 술집] 와그자그 2층 | 트러플 까르보나라 & 시그니처 와그자그 윙 솔직후기',
+        url: 'https://m.blog.naver.com/sohwei/224488941612',
+        note: '통합검색 상단·본문에 와그자그 노출 0회. 블로그탭 27위(1건).' }
+    } }
+  ]
+};
+
+var ViewBlogDaily = {
+  sel: { slug: 'all', date: BLOG_DAILY.measuredAt },
+
+  dates: function () {
+    var set = {};
+    BLOG_DAILY.keywords.forEach(function (k) {
+      Object.keys(k.records || {}).forEach(function (d) { set[d] = 1; });
+    });
+    return Object.keys(set).sort().reverse();
+  },
+
+  prevOf: function (date) {
+    var older = this.dates().filter(function (d) { return d < date; });
+    return older.length ? older[0] : null;
+  },
+
+  rows: function (slug, date) {
+    var prev = this.prevOf(date);
+    return BLOG_DAILY.keywords.filter(function (k) {
+      return !slug || slug === 'all' || k.client === slug;
+    }).map(function (k) {
+      var rec = (k.records || {})[date] || null;
+      var pr = prev ? ((k.records || {})[prev] || null) : null;
+      var delta = (rec && pr && rec.tier && pr.tier) ? pr.tier - rec.tier : null;
+      return { kw: k, rec: rec, prev: pr, delta: delta, client: ViewBlogDaily.clientOf(k.client) };
+    });
+  },
+
+  clientOf: function (slug) {
+    return BLOG_DAILY.clients.filter(function (c) { return c.slug === slug; })[0] || {};
+  },
+
+  summary: function (slug, date) {
+    var rows = this.rows(slug, date);
+    var tiers = [];
+    var tierCount = 0;
+    var exposed = 0;
+    rows.forEach(function (r) {
+      if (!r.rec) return;
+      if (r.rec.top || r.rec.body != null) exposed += 1;
+      else if (r.rec.tier) exposed += 1;
+      if (r.rec.tier) tiers.push(r.rec.tier);
+      tierCount += (r.rec.tierCount || 0);
+    });
+    return {
+      total: rows.length,
+      exposed: exposed,
+      best: tiers.length ? Math.min.apply(null, tiers) : null,
+      tierCount: tierCount,
+      up: rows.filter(function (r) { return r.delta != null && r.delta > 0; }).length,
+      down: rows.filter(function (r) { return r.delta != null && r.delta < 0; }).length,
+      rows: rows
+    };
+  },
+
+  deltaPill: function (d) {
+    if (d == null) return '<span class="bd-delta none">–</span>';
+    if (d > 0) return '<span class="bd-delta up">▲' + d + '</span>';
+    if (d < 0) return '<span class="bd-delta down">▼' + Math.abs(d) + '</span>';
+    return '<span class="bd-delta none">–</span>';
+  },
+
+  tierPill: function (rec) {
+    if (!rec || !rec.tier) return '<span class="bd-rank out">30위 밖</span>';
+    var t = rec.tier;
+    var cls = t <= 10 ? 'top' : t <= 20 ? 'mid' : 'low';
+    return '<span class="bd-rank ' + cls + '">' + t + '위</span>' +
+      (rec.tierCount > 1 ? ' <small>' + rec.tierCount + '건</small>' : '');
+  },
+
+  topCell: function (rec) {
+    if (!rec) return '<span class="bd-muted">미확인</span>';
+    if (rec.top) return '<span class="bd-hit">' + U.esc(rec.top) + '</span>';
+    if (rec.topNote) return '<span class="bd-muted">미노출</span><small class="bd-sub">' + U.esc(rec.topNote) + '</small>';
+    return '<span class="bd-muted">미노출</span>';
+  },
+
+  bodyCell: function (rec) {
+    if (!rec) return '<span class="bd-muted">미확인</span>';
+    if (rec.body != null) return '<span class="bd-hit">' + rec.body + '번째</span>';
+    return '<span class="bd-muted">미노출</span>';
+  },
+
+  kpis: function (s) {
+    var items = [
+      { lab: '관리 키워드', v: s.total, unit: '개', em: '추적 중' },
+      { lab: '노출 키워드', v: s.exposed, unit: '개', em: '노출률 ' + Math.round(s.exposed / Math.max(1, s.total) * 100) + '%' },
+      { lab: '최고 블로그탭', v: s.best == null ? '–' : s.best, unit: s.best == null ? '' : '위', em: '30위 내 기준' },
+      { lab: '30위 내 글', v: s.tierCount, unit: '건', em: '블로그 탭 첫 페이지' },
+      { lab: '직전 대비', v: '▲' + s.up + ' ▼' + s.down, unit: '', em: '순위 상승 · 하락' }
+    ];
+    return '<div class="sh-kpis bd-kpis">' + items.map(function (i) {
+      return '<div class="sh-kpi"><span>' + i.lab + '</span><b>' + i.v + (i.unit ? '<small>' + i.unit + '</small>' : '') + '</b><em>' + i.em + '</em></div>';
+    }).join('') + '</div>';
+  },
+
+  table: function (s) {
+    if (!s.rows.length) {
+      return '<div class="rep-empty"><b style="font-size:13px">이 업체는 아직 기록이 없습니다</b>' +
+        '<p class="tiny" style="margin-top:4px">관리자가 키워드를 등록하고 실측값을 입력하면 표에 채워집니다.</p></div>';
+    }
+    return '<div class="rep-scroll"><table class="rep bd-table"><thead><tr>' +
+      '<th>업체</th><th>키워드</th><th>통합검색 상단</th><th>통합검색 본문</th><th class="num">블로그탭 30위 내</th><th class="num">직전 대비</th><th>대표 노출글</th>' +
+      '</tr></thead><tbody>' + s.rows.map(function (r, i) {
+        return '<tr>' +
+          '<td class="bd-store" data-l="업체">' + U.esc(r.client.name || r.kw.client) + '</td>' +
+          '<td data-l="키워드"><b style="font-weight:800">' + U.esc(r.kw.keyword) + '</b><div class="bd-sub">목표 ' + r.kw.target + '위</div></td>' +
+          '<td data-l="상단">' + ViewBlogDaily.topCell(r.rec) + '</td>' +
+          '<td data-l="본문">' + ViewBlogDaily.bodyCell(r.rec) + '</td>' +
+          '<td data-l="블로그탭" class="num">' + ViewBlogDaily.tierPill(r.rec) + '</td>' +
+          '<td data-l="등락" class="num">' + ViewBlogDaily.deltaPill(r.delta) + '</td>' +
+          '<td class="bd-post" data-l="대표 글">' + (r.rec && r.rec.title
+            ? '<a href="' + U.esc(r.rec.url) + '" target="_blank" rel="noopener">' + U.esc(r.rec.title) + '</a>'
+            : '<span class="bd-muted">–</span>') + '</td>' +
+          '</tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<p class="sh-note">· 통합검색 상단 = AI 인기글 카드 위치 · 본문 = 통합검색 본문 블로그 글 순번 · 블로그탭 = 블로그 탭 1~30위<br>' +
+      '· ' + BLOG_DAILY.method + ' · 접속 지역·시점·개인화에 따라 달라질 수 있습니다.</p>';
+  },
+
+  notes: function (s) {
+    var lines = s.rows.filter(function (r) { return r.rec && r.rec.note; }).map(function (r) {
+      return '‘' + r.kw.keyword + '’ ' + r.rec.note;
+    });
+    if (!lines.length) return '';
+    return '<ul class="bd-notes">' + lines.map(function (l) {
+      return '<li><b>·</b><span>' + U.esc(l) + '</span></li>';
+    }).join('') + '</ul>';
+  },
+
+  sheet: function () {
+    var s = this.summary(this.sel.slug, this.sel.date);
+    var one = this.sel.slug === 'all' ? null : this.clientOf(this.sel.slug);
+    var title = one ? one.name : '관리 업체 전체';
+    var period = this.sel.date.replace(/-/g, '.') + ' 기준';
+    return '<div class="sheet" id="reportSheet">' +
+      '<div class="sheet-head">' +
+        '<div class="sh-brand">' +
+          '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M5 10.5h6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span>' +
+          '<div><b>' + ORG.en + '</b><span>MATETRIP · DAILY BLOG REPORT</span></div>' +
+        '</div>' +
+        '<div class="sh-title"><h1>' + U.esc(title) + '<br>블로그 상위노출 일일보고</h1>' +
+          '<p>' + U.esc(period) + ' · ' + U.esc(BLOG_DAILY.method) + '</p></div>' +
+      '</div>' +
+      '<div class="sh-meta">' +
+        '<div><span>REPORT DATE</span><b>' + U.esc(this.sel.date) + '</b></div>' +
+        '<div><span>STORE</span><b>' + U.esc(title) + '</b></div>' +
+        '<div><span>SCOPE</span><b>네이버 통합검색 · 블로그탭</b></div>' +
+        '<div><span>AGENCY</span><b>' + ORG.ko + ' (' + ORG.en + ')</b></div>' +
+      '</div>' +
+      '<div class="sh-sec"><h2><i>01</i>오늘의 요약</h2>' + this.kpis(s) + '</div>' +
+      '<div class="sh-sec"><h2><i>02</i>키워드별 상위노출</h2>' + this.table(s) + '</div>' +
+      '<div class="sh-sec"><h2><i>03</i>확인 사항</h2>' + (this.notes(s) || '<p class="sh-note">특이 사항이 없습니다.</p>') + '</div>' +
+      '<div class="sh-foot">' +
+        '<div class="sig"><b>' + ORG.ko + ' 콘텐츠마케팅팀</b>' +
+          '블로그 상위노출 일일 실측 · MATETRIP 운영<br>' +
+          '문의 그로스코리아 콘텐츠마케팅팀</div>' +
+        '<div class="stamp">' + U.esc(period) + '<br>' + ORG.en + ' · 실측 기록</div>' +
+      '</div>' +
+    '</div>';
+  },
+
+  toolbar: function () {
+    var cOpts = '<option value="all"' + (this.sel.slug === 'all' ? ' selected' : '') + '>전체 업체</option>' +
+      BLOG_DAILY.clients.map(function (c) {
+        return '<option value="' + c.slug + '"' + (ViewBlogDaily.sel.slug === c.slug ? ' selected' : '') + '>' + U.esc(c.name) + '</option>';
+      }).join('');
+    var dOpts = this.dates().map(function (d) {
+      return '<option value="' + d + '"' + (ViewBlogDaily.sel.date === d ? ' selected' : '') + '>' + d.replace(/-/g, '.') + (d === BLOG_DAILY.measuredAt ? ' (최신)' : '') + '</option>';
+    }).join('');
+    return '<div class="report-toolbar">' +
+      '<span class="select-wrap" style="flex:1;min-width:190px"><select id="bdClient" data-act="bdClient" aria-label="업체 선택" style="width:100%;height:38px;border-radius:10px;font-size:13px">' + cOpts + '</select></span>' +
+      '<span class="select-wrap" style="min-width:150px"><select id="bdDate" data-act="bdDate" aria-label="기준일 선택" style="width:100%;height:38px;border-radius:10px;font-size:13px">' + dOpts + '</select></span>' +
+      '<span class="rt-note">' + BLOG_DAILY.method + '</span>' +
+      '<span style="display:flex;gap:6px;flex-wrap:wrap;margin-left:auto">' +
+        '<button class="btn btn-ghost btn-sm" type="button" data-act="bdCopy">' + icon('copy') + '요약 복사</button>' +
+        '<button class="btn btn-ink btn-sm" type="button" data-act="printReport">' + icon('print') + 'PDF 저장 / 인쇄</button>' +
+      '</span></div>';
+  },
+
+  render: function () {
+    if (!Store.isAdmin() && !App.reportShared) {
+      return '<div class="wrap"><div class="page-head"><div class="crumb"><b>성과 보고서</b></div>' +
+        '<h1 class="h1">클라이언트 성과 보고서</h1></div><section class="sec" style="padding-top:18px">' +
+        '<div class="panel" style="padding:clamp(22px,4vw,40px);text-align:center">' +
+        '<h2 class="h2" style="margin-bottom:8px">관리자 계정에서 만들 수 있습니다</h2>' +
+        '<p class="sub" style="max-width:440px;margin:0 auto 16px">블로그 상위노출 일일보고는 매장에 매일 전달하는 문서입니다. 관리자(에이전시) 계정으로 입장해 확인해 주세요.</p>' +
+        '<button class="btn btn-primary" type="button" data-act="demoLogin" data-id="admin">' + icon('lock') + '데모 관리자로 입장</button></div>' +
+        '</section></div>';
+    }
+    return '<div class="wrap report-wrap">' +
+      '<div class="page-head"><div class="crumb"><b>성과 보고서</b><span>/</span><span>블로그 상위노출 일일보고</span></div>' +
+        '<h1 class="h1">블로그 상위노출 일일보고</h1>' +
+        '<p class="lede">업체와 기준일을 고르면 통합검색 상단·본문·블로그탭 30위 내 노출과 대표 노출글이 A4 보고서로 만들어집니다. 매일 그대로 전달하거나 PDF로 저장하세요.</p></div>' +
+      '<section class="sec" style="padding-top:14px">' +
+        ViewReport.tabs('blog') +
+        this.toolbar() +
+        this.sheet() +
       '</section></div>';
   }
 };
@@ -4776,6 +5145,7 @@ var App = {
   mannerStars: 0,
   indexResult: null,
   reportCampaign: 'CMP-001',
+  reportTab: 'monthly',
   reportData: null,
   reportShared: false,
   _inspectTimer: null,
@@ -4793,6 +5163,7 @@ var App = {
     }
     if (U.qs('mytab')) Store.state.ui.myTab = U.qs('mytab');
     if (U.qs('report')) { App.reportCampaign = U.qs('report'); App.reportShared = U.qs('mode') === 'report'; }
+    if (U.qs('rtab') === 'blog') App.reportTab = 'blog';
     if (U.qs('blog')) Store.state.ui.lastIndex = U.qs('blog');
     App.bind();
     App.render();
@@ -5103,6 +5474,13 @@ var App = {
       case 'copyReportLink': App.copyReportLink(); break;
       case 'saveReportSnapshot': App.saveReportSnapshot(); break;
       case 'reportGo': App.reportCampaign = id; App.nav('report'); break;
+      case 'reportTab':
+        App.reportTab = el.getAttribute('data-tab') === 'blog' ? 'blog' : 'monthly';
+        Store.state.ui.mode = 'report';
+        App.render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        break;
+      case 'bdCopy': App.copyBlogDaily(); break;
       /* 지수 */
       case 'biSample':
         Store.state.ui.lastIndex = id;
@@ -5137,6 +5515,8 @@ var App = {
     if (act === 'adminMatch') { App.adminApps.matchGrade = t.value; App.render(); return; }
     if (act === 'adminSort') { App.adminApps.sort = t.value; App.render(); return; }
     if (act === 'reportCampaign') { App.reportCampaign = t.value; App.render(); return; }
+    if (act === 'bdClient') { ViewBlogDaily.sel.slug = t.value; App.render(); return; }
+    if (act === 'bdDate') { ViewBlogDaily.sel.date = t.value; App.render(); return; }
     if (t.id === 'selDate' || t.id === 'selTime' || t.id === 'selKeyword') {
       var selApp = Store.app(App.selectId);
       var ta = document.getElementById('selMsg');
@@ -6135,7 +6515,32 @@ var App = {
         '<button class="btn btn-primary" type="button" data-act="closeModal">확인</button></div></div>', { size: 'narrow' });
   },
 
-  openReport: function () { App.nav('report'); }
+  openReport: function () { App.nav('report'); },
+
+  /* 블로그 상위노출 일일보고 — 카톡 붙여넣기용 요약 문구 */
+  copyBlogDaily: function () {
+    if (typeof ViewBlogDaily === 'undefined') return;
+    var s = ViewBlogDaily.summary(ViewBlogDaily.sel.slug, ViewBlogDaily.sel.date);
+    var one = ViewBlogDaily.sel.slug === 'all' ? null : ViewBlogDaily.clientOf(ViewBlogDaily.sel.slug);
+    var lines = [];
+    lines.push('[' + (one ? one.name : '관리 업체') + ' 블로그 상위노출]');
+    lines.push(ViewBlogDaily.sel.date.replace(/-/g, '.') + ' 기준 · 네이버 모바일 검색 실측');
+    lines.push('');
+    s.rows.forEach(function (r) {
+      var bits = [];
+      bits.push(r.kw.keyword);
+      bits.push('상단 ' + (r.rec && r.rec.top ? r.rec.top : '미노출'));
+      bits.push('본문 ' + (r.rec && r.rec.body != null ? r.rec.body + '번째' : '미노출'));
+      bits.push('블로그탭 ' + (r.rec && r.rec.tier ? r.rec.tier + '위' : '30위 밖'));
+      if (r.delta != null) bits.push(r.delta > 0 ? '▲' + r.delta : r.delta < 0 ? '▼' + Math.abs(r.delta) : '-');
+      lines.push('· ' + bits.join(' · '));
+    });
+    lines.push('');
+    lines.push('노출 ' + s.exposed + '/' + s.total + '개 · 최고 블로그탭 ' + (s.best == null ? '-' : s.best + '위') + ' · 30위 내 ' + s.tierCount + '건');
+    lines.push('');
+    lines.push('- 그로스코리아');
+    U.copy(lines.join('\n'), '카톡 요약을 복사했습니다.');
+  }
 };
 
 document.addEventListener('DOMContentLoaded', App.init);
