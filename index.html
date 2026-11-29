@@ -946,6 +946,25 @@ table.rep .kw{font-size:9.5px;color:var(--ink-3)}
   .bd-table td.bd-post a{font-size:11px}
 }
 
+/* 기존 월간 보고서의 모바일 5번째 열 숨김 규칙이 일일보고 표(블로그탭)까지 숨기지 않도록 */
+@media (max-width:900px){
+  table.rep.bd-table th:nth-child(5){display:table-cell}
+  table.rep.bd-table td:nth-child(5){display:table-cell}
+}
+@media (max-width:700px){
+  table.rep.bd-table th:nth-child(5){display:none}
+  table.rep.bd-table td:nth-child(5){display:flex}
+}
+@media print{
+  table.rep.bd-table th:nth-child(5),table.rep.bd-table td:nth-child(5){display:table-cell}
+}
+
+/* 카드형에서 숫자 열도 라벨·값을 왼쪽 정렬로 통일 */
+@media (max-width:700px){
+  table.rep.bd-table td.num{padding:2px 0;text-align:left}
+  table.rep.bd-table td.num::before{text-align:left}
+}
+
 </style>
 <script>
 /* ============================================================================
